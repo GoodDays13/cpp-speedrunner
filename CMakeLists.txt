@@ -55,7 +55,6 @@ add_executable(speedrunner
         src/GameObject.cpp
         src/Player.cpp
         src/LevelLoader.cpp
-        src/JsonReader.cpp
         src/Text.cpp
 )
 
