@@ -1,0 +1,34 @@
+Pushable blocks
+Levatating blocks
+Alignment gun
+    Rounds block that it hits, or
+    Pushes block to next integer position, or
+    Can pick up blocks like gravity gun and align them
+        Or maybe you can toggle alignment
+Sticky blocks
+Direction blocks
+    Go in a series of directions on their own
+    Could also be activated
+Fan
+Double jump
+Portal gel
+    Sticky and allows wall jumps
+    The ones from portal
+Wifi
+    Maybe can control something from range that has antenna
+    Ray cast to see the strength
+        Different materials block different amounts?
+    Signal repeaters
+Different materials
+Light
+Camera controls
+Red jewel that you find
+    Does something
+    Is nothing
+Weather
+    Wind
+        Can move blocks
+Heat
+Money
+One time alignment item
+    Could maybe use to get into wall holes
