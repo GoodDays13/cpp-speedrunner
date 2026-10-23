@@ -12,12 +12,16 @@ void Player::handleEvent(const SDL_Event& event) {
             return;
         switch (event.key.scancode) {
             case SDL_SCANCODE_A:
+            case SDL_SCANCODE_LEFT:
                 input.x += event.type == SDL_EVENT_KEY_DOWN ? -1 : 1;
                 break;
             case SDL_SCANCODE_D:
+            case SDL_SCANCODE_RIGHT:
                 input.x += event.type == SDL_EVENT_KEY_DOWN ? 1 : -1;
                 break;
             case SDL_SCANCODE_SPACE:
+            case SDL_SCANCODE_UP:
+            case SDL_SCANCODE_W:
                 if (event.type == SDL_EVENT_KEY_DOWN && coyoteTimer > 0.0f) {
                     coyoteTimer = 0.0f;
                     jumpTimer = jumpTime;
