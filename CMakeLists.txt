@@ -60,6 +60,8 @@ add_executable(speedrunner
 
 add_dependencies(speedrunner embed_shaders)
 
+target_compile_options(speedrunner PRIVATE -Wall -Wextra -Wno-missing-field-initializers)
+
 target_include_directories(speedrunner PUBLIC "${PROJECT_SOURCE_DIR}/include")
 target_include_directories(speedrunner PRIVATE "${CMAKE_BINARY_DIR}/generated")
 

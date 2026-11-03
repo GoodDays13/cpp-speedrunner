@@ -29,10 +29,10 @@ public:
 
     void render(Video::RenderInfo& info) override;
 private:
-    Font font;
     std::string text;
     // position is top-left corner
     Transform transform;
+    Font font;
 
     Align align;
 

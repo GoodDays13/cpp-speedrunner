@@ -111,9 +111,11 @@ void Game::queueSwitchToScene(std::unique_ptr<IScene> scene) {
 
 void Game::startLevel(std::string levelName) {
     auto levelDataOptional = LevelLoader::loadLevel(levelName);
-    if (!levelDataOptional)
+    if (!levelDataOptional) {
         queueSwitchToScene(std::make_unique<TitleScreen>());
-    auto levelData = std::make_shared<LevelData>(levelDataOptional.value());
-    auto platformerScene = std::make_unique<PlatformerScene>(levelData);
-    queueSwitchToScene(std::move(platformerScene));
+    } else {
+        auto levelData = std::make_shared<LevelData>(levelDataOptional.value());
+        auto platformerScene = std::make_unique<PlatformerScene>(levelData);
+        queueSwitchToScene(std::move(platformerScene));
+    }
 }

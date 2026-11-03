@@ -296,14 +296,15 @@ void Video::createBuffersAndGeometry() {
 }
 
 void Video::initIntermediateTextures() {
-    SDL_GPUTextureCreateInfo intermediateInfo;
-    intermediateInfo.format = SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM;
-    intermediateInfo.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
-    intermediateInfo.width = window_width;
-    intermediateInfo.height = window_height;
-    intermediateInfo.layer_count_or_depth = 1;
-    intermediateInfo.num_levels = 1;
-    intermediateInfo.sample_count = SDL_GPU_SAMPLECOUNT_1;
+    SDL_GPUTextureCreateInfo intermediateInfo = {
+        .format = SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
+        .usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        .width = window_width,
+        .height = window_height,
+        .layer_count_or_depth = 1,
+        .num_levels = 1,
+        .sample_count = SDL_GPU_SAMPLECOUNT_1,
+    };
     intermediates[0] = SDL_CreateGPUTexture(gpuDevice, &intermediateInfo);
     intermediates[1] = SDL_CreateGPUTexture(gpuDevice, &intermediateInfo);
 }

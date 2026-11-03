@@ -83,7 +83,6 @@ void TitleScreen::handleEvent(SDL_Event event, const Video& video) {
         }
     } else if (event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
         if (event.button.button == SDL_BUTTON_LEFT) {
-            Vector2 mousePos = video.convertPixelToGame({event.button.x, event.button.y}, {{0, 0}, {16, 9}});
             if (selectedItem < menuItems.size())
                 menuItems[selectedItem].callback();
         }
