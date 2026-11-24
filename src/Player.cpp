@@ -1,42 +1,34 @@
 #include "LevelData.h"
 #include "Player.h"
 #include "IGameWorld.h"
+#include "SDL3/SDL_keyboard.h"
+#include "SDL3/SDL_scancode.h"
 #include <SDL3/SDL_log.h>
 #include <algorithm>
 #include <cmath>
 #include <memory>
 
-void Player::handleEvent(const SDL_Event& event) {
-    if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP) {
-        if (event.key.repeat)
-            return;
-        switch (event.key.scancode) {
-            case SDL_SCANCODE_A:
-            case SDL_SCANCODE_LEFT:
-                input.x += event.type == SDL_EVENT_KEY_DOWN ? -1 : 1;
-                break;
-            case SDL_SCANCODE_D:
-            case SDL_SCANCODE_RIGHT:
-                input.x += event.type == SDL_EVENT_KEY_DOWN ? 1 : -1;
-                break;
-            case SDL_SCANCODE_SPACE:
-            case SDL_SCANCODE_UP:
-            case SDL_SCANCODE_W:
-                if (event.type == SDL_EVENT_KEY_DOWN && coyoteTimer > 0.0f) {
-                    coyoteTimer = 0.0f;
-                    jumpTimer = jumpTime;
-                } else if (event.type == SDL_EVENT_KEY_UP) {
-                    jumpTimer = 0.0f;
-                }
-                break;
-            default:
-                break;
-        }
-        input.x = std::clamp(input.x, -1.0f, 1.0f);
-    }
-}
-
 void Player::update(float deltaTime) {
+    const bool* keys = SDL_GetKeyboardState(NULL);
+    bool left = keys[SDL_SCANCODE_LEFT] || keys[SDL_SCANCODE_A];
+    bool right = keys[SDL_SCANCODE_RIGHT] || keys[SDL_SCANCODE_D];
+    bool jump = keys[SDL_SCANCODE_UP] || keys[SDL_SCANCODE_W] || keys[SDL_SCANCODE_SPACE];
+    input.x = 0;
+    if (left) {
+        input.x -= 1;
+    }
+    if (right) {
+        input.x += 1;
+    }
+    if (jump) {
+        if (coyoteTimer > 0.0f) {
+            coyoteTimer = 0.0f;
+            jumpTimer = jumpTime;
+        }
+    } else {
+        jumpTimer = 0.0f;
+    }
+
     // Gravity & terminal velocity
     velocity.y = std::max(velocity.y - gravity * deltaTime, -terminalVelocity);
 

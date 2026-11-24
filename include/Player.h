@@ -23,7 +23,6 @@ public:
 
     Vector2 velocity = {0, 0};
 
-    void handleEvent(const SDL_Event& event) override;
     void update(float deltaTime) override;
 
     void setStartPosition(Vector2 pos);
