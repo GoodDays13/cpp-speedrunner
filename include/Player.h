@@ -21,7 +21,7 @@ public:
     Player(IGameWorld* game) : GameObject(game) {}
     Player(IGameWorld* game, Vector2 pos) : GameObject(game) { transform.position = pos; startPosition = pos; }
 
-    Vector2 velocity;
+    Vector2 velocity = {0, 0};
 
     void handleEvent(const SDL_Event& event) override;
     void update(float deltaTime) override;
