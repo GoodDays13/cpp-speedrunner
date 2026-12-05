@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dgogtrm4743p0"]
+
+[node name="End" type="Polygon2D" unique_id=725859161]
+color = Color(0, 1, 0, 1)
+polygon = PackedVector2Array(-64, -64, -64, 64, 64, 64, 64, -64)
+uv = PackedVector2Array(-496, -84, -318, -85, -322, 35, -505, 36)
+metadata/tags = ["end"]

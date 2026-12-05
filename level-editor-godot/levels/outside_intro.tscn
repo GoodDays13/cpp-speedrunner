@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dvugxbc5tt7tp"]
+
+[ext_resource type="PackedScene" uid="uid://w6ahaujf6vtt" path="res://prefabs/death_plane.tscn" id="1_q7pwi"]
+[ext_resource type="PackedScene" uid="uid://bylp2tvf6hcn4" path="res://prefabs/floor.tscn" id="2_oub8e"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://prefabs/player.tscn" id="3_t3a08"]
+[ext_resource type="PackedScene" uid="uid://dgogtrm4743p0" path="res://prefabs/end.tscn" id="4_i7675"]
+
+[node name="Node2D" type="Node2D" unique_id=1319212322]
+metadata/tags = ["floor"]
+
+[node name="Death Plane" parent="." unique_id=58755682 instance=ExtResource("1_q7pwi")]
+position = Vector2(152, 256)
+
+[node name="Floor" parent="." unique_id=1579558837 instance=ExtResource("2_oub8e")]
+position = Vector2(128, 128)
+scale = Vector2(7, 1)
+
+[node name="Floor2" parent="." unique_id=134797904 instance=ExtResource("2_oub8e")]
+position = Vector2(-192, -64)
+scale = Vector2(2, 2)
+
+[node name="Floor3" parent="." unique_id=1084971198 instance=ExtResource("2_oub8e")]
+position = Vector2(512, -64)
+scale = Vector2(1, 2)
+
+[node name="Floor4" parent="." unique_id=569936974 instance=ExtResource("2_oub8e")]
+position = Vector2(-64, -384)
+scale = Vector2(2, 1)
+
+[node name="Floor5" parent="." unique_id=931861374 instance=ExtResource("2_oub8e")]
+position = Vector2(256, -512)
+scale = Vector2(5, 1)
+
+[node name="Floor6" parent="." unique_id=1222371258 instance=ExtResource("2_oub8e")]
+position = Vector2(512, -384)
+scale = Vector2(1, 1)
+
+[node name="Player" parent="." unique_id=1999153985 instance=ExtResource("3_t3a08")]
+position = Vector2(256, 0)
+
+[node name="End" parent="." unique_id=725859161 instance=ExtResource("4_i7675")]
+position = Vector2(640, -256)

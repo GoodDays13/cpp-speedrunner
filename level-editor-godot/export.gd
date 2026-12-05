@@ -1,36 +1,44 @@
-extends Node2D
+@tool
+const OUT_DIR = "res://../assets/levels/"
 
-func _ready():
+# Called when the script is executed (using File -> Run in Script Editor).
+static func export(root: Node) -> void:
+	var level_name = root.scene_file_path.get_file().get_basename()
+
 	var level = {}
-	level["version"] = 1
 	level["objects"] = []
-	for item in get_children():
-		var test = {}
-		test["position"] = {
+	for item in root.get_children():
+		var object_data = {}
+		object_data["position"] = {
 			"x": round(item.transform.origin.x)/128,
 			"y": -round(item.transform.origin.y)/128
 		}
-		test["scale"] = {
+		object_data["scale"] = {
 			"x": round(item.transform.x.x * 16) / 16,
 			"y": round(item.transform.y.y * 16) / 16
 		}
-		test["color"] = {
+		object_data["color"] = {
 			"r": item.color.r,
 			"g": item.color.g,
 			"b": item.color.b,
 			"a": item.color.a,
 		}
 		if "player" in item.get_meta("tags"):
-			level["player"] = test
-			continue
-			
-		
-		test["tags"] = item.get_meta("tags")
-		level["objects"].append(test)
-
-	var json = JSON.stringify(level, "\t")
-	var file = FileAccess.open("res://output.json", FileAccess.WRITE)
-	var binary = FileAccess.open("res://output.bin", FileAccess.WRITE)
+			level["player"] = object_data
+		else:
+			object_data["tags"] = item.get_meta("tags")
+			level["objects"].append(object_data)
+	
+	if not level.has("player"):
+		push_error("Export failed: no player in level '%s'" % level_name)
+		return
+	
+	var path = ProjectSettings.globalize_path("res://").path_join(OUT_DIR.trim_prefix("res://")).simplify_path()
+	var binary = FileAccess.open(path.path_join(level_name + ".lvl"), FileAccess.WRITE)
+	if binary == null:
+		push_error("Export failed: %s" % error_string(FileAccess.get_open_error()))
+		return
+	
 	binary.store_float(level['player']['position']['x'])
 	binary.store_float(level['player']['position']['y'])
 	binary.store_float(level['player']['scale']['x'])
@@ -54,8 +62,4 @@ func _ready():
 			if tag in tag_map:
 				flags |= 1 << tag_map[tag]
 		binary.store_32(flags)
-
-
-	file.store_string(json)
-	
-	get_tree().quit()
+	print("Successfully exported ", level_name)

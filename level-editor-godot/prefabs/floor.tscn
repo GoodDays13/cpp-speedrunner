@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bylp2tvf6hcn4"]
+
+[node name="Floor" type="Polygon2D" unique_id=1579558837]
+scale = Vector2(4, 1)
+polygon = PackedVector2Array(-64, -64, -64, 64, 64, 64, 64, -64)
+uv = PackedVector2Array(-496, -84, -318, -85, -322, 35, -505, 36)
+metadata/tags = ["floor"]

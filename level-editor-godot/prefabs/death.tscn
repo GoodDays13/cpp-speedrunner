@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://fg6e8snr17ab"]
+
+[node name="Death" type="Polygon2D" unique_id=913664727]
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-64, -64, -64, 64, 64, 64, 64, -64)
+uv = PackedVector2Array(-496, -84, -318, -85, -322, 35, -505, 36)
+metadata/tags = ["kill"]

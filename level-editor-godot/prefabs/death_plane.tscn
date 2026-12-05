@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://w6ahaujf6vtt"]
+
+[node name="Death Plane" type="Polygon2D" unique_id=58755682]
+scale = Vector2(59.375, 1)
+color = Color(1, 0, 0, 0.27058825)
+polygon = PackedVector2Array(-64, -64, -64, 64, 64, 64, 64, -64)
+uv = PackedVector2Array(-496, -84, -318, -85, -322, 35, -505, 36)
+metadata/tags = ["kill", "no_draw"]

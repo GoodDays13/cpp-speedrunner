@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[node name="Player" type="Polygon2D" unique_id=1999153985]
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-64, -64, -64, 64, 64, 64, 64, -64)
+uv = PackedVector2Array(-496, -84, -318, -85, -322, 35, -505, 36)
+metadata/tags = ["player"]
