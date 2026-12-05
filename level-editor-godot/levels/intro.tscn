@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dxl05ohgacoqo"]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://prefabs/player.tscn" id="1_7ba2f"]
+[ext_resource type="PackedScene" uid="uid://bylp2tvf6hcn4" path="res://prefabs/floor.tscn" id="2_32ggn"]
+[ext_resource type="PackedScene" uid="uid://dgogtrm4743p0" path="res://prefabs/end.tscn" id="3_086ed"]
+
+[node name="intro" type="Node2D" unique_id=718760911]
+
+[node name="Player" parent="." unique_id=1999153985 instance=ExtResource("1_7ba2f")]
+position = Vector2(256, 0)
+
+[node name="Floor" parent="." unique_id=1579558837 instance=ExtResource("2_32ggn")]
+position = Vector2(192, 128)
+
+[node name="End" parent="." unique_id=725859161 instance=ExtResource("3_086ed")]
+position = Vector2(-128, 256)
+
+[node name="Floor2" parent="." unique_id=1305545871 instance=ExtResource("2_32ggn")]
+position = Vector2(-896, 0)
+scale = Vector2(1, 7)
+
+[node name="Floor3" parent="." unique_id=1029613847 instance=ExtResource("2_32ggn")]
+position = Vector2(512, -128)
+scale = Vector2(1, 5)
+
+[node name="Floor4" parent="." unique_id=2077856568 instance=ExtResource("2_32ggn")]
+position = Vector2(-192, -512)
+scale = Vector2(10, 1)
+
+[node name="Floor5" parent="." unique_id=533308070 instance=ExtResource("2_32ggn")]
+position = Vector2(-512, 384)
+scale = Vector2(5, 1)
+
+[node name="Floor6" parent="." unique_id=333110528 instance=ExtResource("2_32ggn")]
+position = Vector2(-448, 128)

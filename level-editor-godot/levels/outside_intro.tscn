@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://prefabs/player.tscn" id="3_t3a08"]
 [ext_resource type="PackedScene" uid="uid://dgogtrm4743p0" path="res://prefabs/end.tscn" id="4_i7675"]
 
-[node name="Node2D" type="Node2D" unique_id=1319212322]
+[node name="outside_intro" type="Node2D" unique_id=1319212322]
 metadata/tags = ["floor"]
 
 [node name="Death Plane" parent="." unique_id=58755682 instance=ExtResource("1_q7pwi")]
