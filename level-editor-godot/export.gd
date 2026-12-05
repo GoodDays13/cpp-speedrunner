@@ -39,6 +39,8 @@ static func export(root: Node) -> void:
 		push_error("Export failed: %s" % error_string(FileAccess.get_open_error()))
 		return
 	
+	binary.store_string("SRLV") # Magic
+	binary.store_32(1) # Version
 	binary.store_float(level['player']['position']['x'])
 	binary.store_float(level['player']['position']['y'])
 	binary.store_float(level['player']['scale']['x'])

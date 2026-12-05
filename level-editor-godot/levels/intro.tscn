@@ -20,16 +20,16 @@ position = Vector2(-896, 0)
 scale = Vector2(1, 7)
 
 [node name="Floor3" parent="." unique_id=1029613847 instance=ExtResource("2_32ggn")]
-position = Vector2(512, -128)
-scale = Vector2(1, 5)
+position = Vector2(512, -63.999985)
+scale = Vector2(1, 6)
 
 [node name="Floor4" parent="." unique_id=2077856568 instance=ExtResource("2_32ggn")]
 position = Vector2(-192, -512)
 scale = Vector2(10, 1)
 
 [node name="Floor5" parent="." unique_id=533308070 instance=ExtResource("2_32ggn")]
-position = Vector2(-512, 384)
-scale = Vector2(5, 1)
+position = Vector2(-128.00003, 384)
+scale = Vector2(11, 1)
 
 [node name="Floor6" parent="." unique_id=333110528 instance=ExtResource("2_32ggn")]
 position = Vector2(-448, 128)
