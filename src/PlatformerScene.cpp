@@ -13,7 +13,6 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
-#include <optional>
 #include <vector>
 
 void PlatformerScene::initialize(ISceneManager* sceneManager) {
@@ -95,14 +94,14 @@ void PlatformerScene::handleEvent(SDL_Event event, const Video& video) {
             }
             break;
     }
-    for (int i = 0; i < objects.size(); i++) {
+    for (size_t i = 0; i < objects.size(); i++) {
         objects[i]->handleEvent(event);
     }
 }
 
 void PlatformerScene::update(float deltaTime) {
     deltaTime *= timeSpeed;
-    for (int i = 0; i < objects.size(); i++) {
+    for (size_t i = 0; i < objects.size(); i++) {
         objects[i]->update(deltaTime);
     }
 
@@ -216,7 +215,7 @@ std::vector<Collision> PlatformerScene::checkCollisions(const Player& obj) {
 
 std::vector<std::weak_ptr<GameObject>> PlatformerScene::findObjectsAtCoords(Vector2 pos) {
     std::vector<std::weak_ptr<GameObject>> output;
-    for (int i = 0; i < objects.size(); i++) {
+    for (size_t i = 0; i < objects.size(); i++) {
         if (objects[i]->transform.position == pos) {
             output.push_back(objects[i]);
         }

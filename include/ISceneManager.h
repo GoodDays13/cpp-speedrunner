@@ -20,5 +20,5 @@ public:
     void nextLevel() { startLevel(currentLevelIndex + 1); }
 
     std::vector<std::string> levelOrder;
-    int currentLevelIndex;
+    size_t currentLevelIndex;
 };

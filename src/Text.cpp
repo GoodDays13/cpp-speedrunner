@@ -27,7 +27,7 @@ void Text::render(Video::RenderInfo& info) {
 const std::vector<Video::MiscData>& Text::getData() {
     if (!cached.empty()) return cached;
     std::vector<Video::MiscData> data;
-    for (int i = 0; i < text.length(); i++) {
+    for (size_t i = 0; i < text.length(); i++) {
         float pos;
         switch (align) {
             case Align::Center:

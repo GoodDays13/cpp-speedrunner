@@ -582,7 +582,7 @@ void Video::cleanup() {
     SDL_ReleaseGPUGraphicsPipeline(gpuDevice, graphicsPipeline);
     SDL_ReleaseGPUGraphicsPipeline(gpuDevice, boxBlurPipeline);
     SDL_ReleaseGPUGraphicsPipeline(gpuDevice, conwayPipeline);
-    for (int i = 0; i < sizeof(shaders) / sizeof(shaders[0]); i++)
+    for (size_t i = 0; i < sizeof(shaders) / sizeof(shaders[0]); i++)
         SDL_ReleaseGPUShader(gpuDevice, shaders[i]);
     for (auto& [path, sheet] : spritesheets) {
         SDL_ReleaseGPUTexture(gpuDevice, sheet->texture);
