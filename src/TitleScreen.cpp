@@ -16,6 +16,7 @@ void TitleScreen::initialize(ISceneManager* sceneManager) {
     GameObject startGame = GameObject();
     startGame.transform.position = {0, 1};
     startGame.transform.scale = {6, 1};
+    startGame.color = {0, 1, 0, 1};
     menuItems.push_back({
         [this]() {
             this->sceneManager->startLevel();
@@ -27,6 +28,7 @@ void TitleScreen::initialize(ISceneManager* sceneManager) {
     GameObject quitGame = GameObject();
     quitGame.transform.position = {0, -1};
     quitGame.transform.scale = {6, 1};
+    quitGame.color = {1, 0, 0, 1};
     menuItems.push_back({
         [this]() {
             this->sceneManager->queuePopScene(this);
@@ -101,10 +103,14 @@ Video::RenderInfo TitleScreen::render() {
     info.renderBatches[regular].push_back({title.transform, {0, 1, 1, 1}});
 
     for (size_t i = 0; i < menuItems.size(); i++) {
-        Vector4 color = (i == selectedItem) ? Vector4{1, 1, 0, 1} : Vector4{1, 1, 1, 1}; // Highlight selected item in yellow
-        menuItems[i].object.color = color;
+        Vector4 originalColor = menuItems[i].object.color;
+        // Highlight selected item in yellow
+        if (i == selectedItem) {
+            menuItems[i].object.color = Vector4{1, 1, 0, 1};
+        }
         menuItems[i].object.render(info);
         menuItems[i].text.render(info);
+        menuItems[i].object.color = originalColor;
     }
 
     info.camera = {{0, 0}, {16, 9}};
