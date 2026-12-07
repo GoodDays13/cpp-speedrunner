@@ -15,7 +15,7 @@ bool Game::initialize() {
 
     framerateLimit = video->getDisplayMode()->refresh_rate;
 
-    levelOrder = {"intro.lvl", "outside_intro.lvl", "shrine_of.lvl", "test-kill.lvl"};
+    levelOrder = {"intro.lvl", "outside_intro.lvl", "shrine_of.lvl", "kill_drop.lvl"};
     currentLevelIndex = 0;
 
     return true;
